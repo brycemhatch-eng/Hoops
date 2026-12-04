@@ -2,6 +2,8 @@
 
 **A machine-learning men's college basketball model: opponent-adjusted efficiency ratings for every Division I team, projected scores and win probabilities for every game, and plays priced against the line.**
 
+🏀 **Live site:** https://brycemhatch-eng.github.io/Hoops/
+
 Sister site to [Hatch's Picks](https://brycemhatch-eng.github.io/Hatch-s-Picks/) (NFL). The site rebuilds itself twice a day with GitHub Actions: it pulls the latest results and lines, retrains the model, and publishes new picks.
 
 | Page | What it shows |
@@ -56,13 +58,13 @@ docs/             the website (GitHub Pages)
 .github/workflows/daily.yml   twice-daily refresh
 ```
 
-## Set up
+## Deploy your own copy
 
-1. Create a new GitHub repository (e.g. `Hatchs-Hoops`) and upload everything in this folder, including the hidden `.github` folder.
+1. Fork this repository.
 2. **Settings → Pages:** deploy from the `main` branch, `/docs` folder.
-3. **Settings → Actions → General → Workflow permissions:** choose "Read and write permissions" so the daily job can commit.
-4. Optional, for the Line Shop: **Settings → Secrets and variables → Actions → New repository secret**, name `ODDS_API_KEY`, the same key as Hatch's Picks.
-5. **Actions → Daily model refresh → Run workflow** to build the site the first time. It runs on its own at 5:15 AM and 1:45 PM Arizona time after that.
+3. **Settings → Actions → General → Workflow permissions:** choose "Read and write permissions" so the refresh job can commit.
+4. Optional, for the Line Shop: add a repository secret named `ODDS_API_KEY` ([The Odds API](https://the-odds-api.com)).
+5. **Actions → Daily model refresh → Run workflow** to build the site the first time. After that it runs on its own at 5:15 AM and 1:45 PM Arizona time.
 
 Run it locally:
 
@@ -72,5 +74,9 @@ export ODDS_API_KEY=your_key   # optional
 python pipeline/run.py         # first run downloads ~35 MB of schedules and box scores
 cd docs && python -m http.server   # open http://localhost:8000
 ```
+
+## About
+
+Built by **Bryce Hatch**, Business Analytics at the University of Arizona. More projects: [Hatch's Picks (NFL)](https://github.com/brycemhatch-eng/Hatch-s-Picks) · [BNAN 430 data visualization portfolio](https://github.com/Bhatch7326/Bnan_430)
 
 *For research and entertainment. Not betting advice.*
